@@ -1,0 +1,24 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Analog Devices AD-FMCDAQ3-EBZ
+ * https://wiki.analog.com/resources/eval/user-guides/ad-fmcdaq3-ebz
+ *
+ * hdl_project: <daq3/vcu118>
+ * hdl_project_parameters: <OPEN_ETH_MAC=1>
+ * board_revision: <Rev.C>
+ *
+ * Copyright (C) 2026 Analog Devices Inc.
+ */
+
+#include "vcu118_fmcdaq3.dts"
+
+/*
+ * axi_eth_mac_1g instead of the AXI Ethernet Subsystem: no internal buffers,
+ * no checksum offload and a 64 KiB register window.
+ */
+&axi_ethernet {
+	reg = <0x40c00000 0x10000>;
+	xlnx,eth-hasnobuf;
+	xlnx,txcsum = <0x0>;
+	xlnx,rxcsum = <0x0>;
+};
